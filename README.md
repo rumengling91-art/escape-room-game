@@ -21,6 +21,9 @@ surges — mistakes cost you the minutes you needed.
 - Generated tide-and-lock sound (WebAudio, no audio files), keyboard play
   (0–9 on the keypad, H for a hint, M to mute, Esc to step back), visible
   focus outlines and screen-reader announcements for every room message
+- A keeper's logbook (L): clues ticked off as found, the tide charted as
+  it rises, every room message entered with the time left, marks for a
+  dry or swift escape, and the whole log downloadable as text
 
 Play: open `game/index.html`, or `node serve.ts` then http://localhost:8080
 

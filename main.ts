@@ -12,7 +12,7 @@ function validateFloodgateEntry(): string[] {
   if (!existsSync(join(here, 'game', 'index.html'))) problems.push('game/index.html missing');
   // The ambience layer (generated sound, keyboard play, announcements) is
   // part of the shipped game; fail loudly rather than hand in a silent room.
-  for (const script of ['puzzles.js', 'game.js', 'ambience.js']) {
+  for (const script of ['puzzles.js', 'game.js', 'ambience.js', 'logbook.js']) {
     if (!existsSync(join(here, 'game', 'src', script))) problems.push(`game/src/${script} missing`);
   }
   if (!existsSync(join(here, 'vendor', 'makefun-game.ts'))) problems.push('vendor/makefun-game.ts missing');
