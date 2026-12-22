@@ -253,7 +253,7 @@
   var note = document.createElement('div');
   note.textContent = 'Keys: 0–9 keypad · H hint · M sound · Esc step back';
   note.style.cssText = [
-    'position:absolute', 'right:18px', 'bottom:132px', 'z-index:5',
+    'position:absolute', 'right:18px', 'bottom:172px', 'z-index:5',
     'font:12px Georgia, serif', 'letter-spacing:.04em',
     'color:rgba(255,233,184,.92)', 'background:rgba(8,32,44,.72)',
     'border:1px solid rgba(255,217,122,.35)', 'border-radius:999px',
