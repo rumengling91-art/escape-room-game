@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>FLOODGATE ARCHIVE — escape before the tide takes the room</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06121a;font-family:Georgia,'Times New Roman',serif;color:#f3e9d2;overflow:hidden}
+#wrap{width:1280px;height:800px;margin:0 auto;position:relative;background:#0b2531}
+/* HUD */
+#hud{height:64px;display:flex;align-items:center;gap:26px;padding:0 22px;background:linear-gradient(#12303f,#0a212e);border-bottom:3px solid #c9a24b;position:relative;z-index:30}
+#hud h1{font-size:27px;letter-spacing:3px;color:#f6d98a;white-space:nowrap}
+.hudbox{font-size:15px;letter-spacing:1px;white-space:nowrap}
+.hudbox b{font-size:22px;color:#fff}
+#waterbar{width:230px;height:18px;border:2px solid #9fd8e8;border-radius:9px;overflow:hidden;background:#06222e;display:inline-block;vertical-align:middle;margin-left:8px}
+#waterfill{height:100%;width:18%;background:linear-gradient(90deg,#1b7fa6,#53c7e8);transition:width .8s}
+#locksHud{font-size:24px;letter-spacing:4px}
+.lockpip{color:#5a6b72}.lockpip.open{color:#ffd75e;text-shadow:0 0 10px #ffb52e}
+/* room */
+#room{position:relative;height:648px;overflow:hidden;background:linear-gradient(#27586b 0 62%,#173c4c 62% 63%,#4a3220 63%)}
+#wall{position:absolute;inset:0 0 37% 0;background:
+ repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 118px),
+ linear-gradient(#2e6478,#1d4759)}
+#floor{position:absolute;left:-10%;right:-10%;bottom:0;height:37%;background:
+ repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 3px,transparent 3px 150px),
+ repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 46px),
+ linear-gradient(#6b4a2c,#3c2817);transform:perspective(600px) rotateX(38deg);transform-origin:bottom}
+.hot{position:absolute;cursor:pointer;z-index:10}
+.hot:hover{filter:brightness(1.14) drop-shadow(0 0 8px rgba(255,215,94,.75))}
+/* door */
+#door{left:520px;top:52px;width:240px;height:500px;background:linear-gradient(90deg,#5d3d22,#7a5230 45%,#54371f);border:8px solid #2c1c10;border-radius:120px 120px 6px 6px;box-shadow:inset 0 0 0 4px #96703f,0 14px 30px rgba(0,0,0,.55)}
+#door:before{content:"";position:absolute;inset:26px 24px;border:3px solid rgba(0,0,0,.35);border-radius:100px 100px 4px 4px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 52px)}
+#door.open{background:linear-gradient(#fff3c4,#ffd75e 55%,#e8a83e)}
+#door.open:before{display:none}
+.lockplate{position:absolute;left:50%;transform:translateX(-50%);width:150px;padding:7px 0 6px;text-align:center;background:linear-gradient(#3d4650,#222a31);border:2px solid #c9a24b;border-radius:10px;font-size:15px;letter-spacing:2px;color:#f6d98a;z-index:3}
+.lockplate .st{font-size:20px}
+.lockplate.done{background:linear-gradient(#7a5c16,#4c3808);color:#ffe9a8}
+#plateKey{top:150px}#platePad{top:248px}#plateDial{top:346px}
+#keyhole{position:absolute;left:50%;top:118px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:#120b06;border:4px solid #c9a24b;z-index:3}
+#keyhole:after{content:"";position:absolute;left:8px;top:18px;width:6px;height:20px;background:#120b06}
+/* bookshelf */
+#shelf{left:44px;top:70px;width:250px;height:430px;background:#3a2617;border:6px solid #241608;box-shadow:0 12px 24px rgba(0,0,0,.5)}
+.shelfrow{height:96px;border-bottom:10px solid #241608;padding:10px 12px 0;display:flex;align-items:flex-end;gap:5px}
+.book{width:26px;border-radius:3px 3px 0 0;position:relative;color:#fff8e6;font-size:15px;font-weight:bold;text-align:center;padding-top:8px;writing-mode:vertical-rl}
+.book:after{content:"";position:absolute;left:3px;right:3px;top:26px;height:2px;background:rgba(255,248,230,.75)}
+/* painting + clock */
+#painting{left:330px;top:66px;width:150px;height:190px;background:linear-gradient(#f7b267 0 42%,#2a6f8e 42% 78%,#173f57 78%);border:9px solid #c9a24b;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+#painting .sun{position:absolute;right:18px;top:16px;width:34px;height:34px;border-radius:50%;background:#ffe9a8}
+#painting .tower{position:absolute;left:56px;top:52px;width:34px;height:104px;background:repeating-linear-gradient(0deg,#f3ead8 0 18px,#b3402e 18px 36px);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+#painting .beam{position:absolute;left:74px;top:44px;width:70px;height:16px;background:linear-gradient(90deg,rgba(255,233,168,.95),transparent);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%)}
+#painting .wave{position:absolute;left:8px;right:8px;bottom:12px;color:#dff4ff;font-size:24px;letter-spacing:2px}
+#clock{left:806px;top:60px;width:128px;height:128px;border-radius:50%;background:radial-gradient(#fdf6df 58%,#e8d9ae);border:9px solid #54371f;box-shadow:0 10px 22px rgba(0,0,0,.5);color:#33241a}
+#clock .num{position:absolute;font-size:19px;font-weight:bold}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;background:#33241a;border-radius:4px}
+#hourHand{width:7px;height:36px}#minHand{width:5px;height:52px;background:#b3402e}
+#clock .pin{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#c9a24b}
+/* porthole */
+#port{right:44px;top:66px;width:196px;height:196px;border-radius:50%;border:14px solid #6e7b83;background:linear-gradient(#9fc6d8 0 46%,#1b5d7d 46% 100%);box-shadow:inset 0 0 0 5px #39434a,0 12px 24px rgba(0,0,0,.5);overflow:hidden}
+#port .sea{position:absolute;left:0;right:0;bottom:22px;color:#eaf7ff;font-size:30px;letter-spacing:3px}
+#port .rain{position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 16px,rgba(255,255,255,.35) 16px 18px)}
+/* desk + safe + plant */
+#desk{right:70px;bottom:118px;width:300px;height:150px}
+#desktop{height:22px;background:#7a5230;border:4px solid #3a2617;border-radius:4px}
+#deskbody{margin:0 18px;height:118px;background:#5d3d22;border:4px solid #3a2617;display:flex;gap:10px;padding:12px}
+.drawer{flex:1;background:#6e4a2a;border:3px solid #2c1c10;position:relative}
+.drawer:after{content:"";position:absolute;left:50%;top:50%;width:44px;height:9px;margin:-4px -22px;border-radius:5px;background:#c9a24b}
+#teapot{position:absolute;right:34px;top:-58px;width:76px;height:56px;background:radial-gradient(circle at 35% 30%,#f0f4f6,#8fa5ae);border-radius:48% 48% 42% 42%}
+#teapot:before{content:"";position:absolute;left:-24px;top:16px;border:12px solid transparent;border-right:22px solid #8fa5ae}
+#teapot:after{content:"";position:absolute;left:26px;top:-14px;width:24px;height:14px;border-radius:50%;background:#39434a}
+#safe{left:96px;bottom:104px;width:150px;height:150px;background:linear-gradient(#4b5862,#2b343c);border:6px solid #171e24;border-radius:10px;box-shadow:0 12px 22px rgba(0,0,0,.55)}
+#safedial{position:absolute;left:50%;top:42px;width:64px;height:64px;margin-left:-32px;border-radius:50%;border:6px solid #c9a24b;background:radial-gradient(#fdf6df,#cbbd8f);color:#33241a;font-size:30px;text-align:center;line-height:54px}
+#safe .lab{position:absolute;left:0;right:0;bottom:12px;text-align:center;letter-spacing:3px;color:#f6d98a;font-size:15px}
+#plant{left:330px;bottom:118px;width:90px;height:150px}
+#pot{position:absolute;bottom:0;left:14px;width:62px;height:56px;background:#a34a2e;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%)}
+.leaf{position:absolute;bottom:48px;left:42px;width:16px;height:92px;background:#2e7d4f;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;transform-origin:bottom}
+#rug{left:430px;bottom:26px;width:420px;height:74px;background:radial-gradient(ellipse,#8e2f35 52%,#5e1d24 54%,#c9a24b 58%,#5e1d24 62%);border-radius:50%;opacity:.96}
+/* water */
+#water{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:20;pointer-events:none;background:linear-gradient(rgba(83,199,232,.55),rgba(11,79,110,.88));border-top:4px solid rgba(220,248,255,.9);transition:height 1s}
+#water:before{content:"≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈ ≈";position:absolute;top:-24px;left:0;right:0;color:#cdeffb;font-size:28px;letter-spacing:8px;white-space:nowrap;overflow:hidden}
+#msg{pointer-events:none;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:25;background:rgba(6,24,33,.92);border:2px solid #c9a24b;border-radius:12px;padding:12px 26px;font-size:23px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+/* inventory */
+#inv{height:88px;display:flex;align-items:center;gap:14px;padding:10px 22px;background:linear-gradient(#0a212e,#12303f);border-top:3px solid #c9a24b;position:relative;z-index:30}
+#inv .lab{font-size:16px;letter-spacing:2px;color:#f6d98a}
+.slot{width:168px;height:64px;border:2px dashed #5a7b8a;border-radius:10px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:17px;color:#9fb8c2;background:rgba(255,255,255,.04)}
+.slot.full{border-style:solid;border-color:#ffd75e;color:#fff3d6;background:rgba(255,183,46,.13)}
+.slot .ic{font-size:34px;color:#ffd75e}
+#hintBtn{margin-left:auto;font:inherit;font-size:18px;padding:12px 22px;border-radius:10px;border:2px solid #c9a24b;background:#7a5c16;color:#ffe9a8;cursor:pointer}
+/* panels */
+.panel{position:absolute;left:50%;top:110px;transform:translateX(-50%);z-index:40;width:380px;background:linear-gradient(#24313b,#141e26);border:4px solid #c9a24b;border-radius:18px;padding:22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.75);display:none}
+.panel h2{font-size:26px;letter-spacing:2px;color:#f6d98a;margin-bottom:6px}
+.panel p{font-size:17px;color:#cfe3ec;margin-bottom:14px}
+#padDisplay{font-size:44px;letter-spacing:14px;background:#06222e;border:2px solid #53c7e8;border-radius:10px;padding:8px 0 8px 14px;margin-bottom:14px;color:#aee9ff;min-height:72px}
+.padgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.padgrid button,.dialbtn{font:inherit;font-size:28px;padding:14px 0;border-radius:10px;border:2px solid #5a7b8a;background:#1d3a4a;color:#fff;cursor:pointer}
+.padgrid button:hover,.dialbtn:hover{background:#2a5468}
+.dials{display:flex;gap:16px;justify-content:center;margin-bottom:14px}
+.dialbtn{width:88px;height:88px;border-radius:50%;font-size:42px;color:#ffd75e}
+.closeBtn{margin-top:14px;font:inherit;font-size:17px;padding:9px 20px;border-radius:9px;border:2px solid #c9a24b;background:transparent;color:#f6d98a;cursor:pointer}
+#win{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(4,18,26,.45)}
+#winCard{background:linear-gradient(#fff6da,#f3dfae);color:#33241a;border:5px solid #c9a24b;border-radius:20px;padding:38px 54px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#winCard h2{font-size:46px;letter-spacing:2px;margin-bottom:10px}
+#winCard p{font-size:22px;margin-bottom:18px}
+#winCard button{font:inherit;font-size:20px;padding:13px 30px;border-radius:11px;border:none;background:#7a5c16;color:#ffe9a8;cursor:pointer}
+</style></head><body>
+<div id="wrap">
+ <div id="hud">
+  <h1>FLOODGATE ARCHIVE</h1>
+  <div class="hudbox">LOCKS <span id="locksHud"></span> <b id="locksNum">0/3</b></div>
+  <div class="hudbox">TIDE RISING<span id="waterbar"><span id="waterfill" style="display:block"></span></span></div>
+  <div class="hudbox">TIME <b id="timer">5:00</b></div>
+ </div>
+ <div id="room">
+  <div id="wall"></div><div id="floor"></div>
+  <div class="hot" id="shelf" title="Bookshelf"></div>
+  <div class="hot" id="painting" title="Painting"><div class="sun"></div><div class="tower"></div><div class="beam"></div><div class="wave">≈ ≈ ≈</div></div>
+  <div class="hot" id="door" title="Floodgate door">
+    <div id="keyhole"></div>
+    <div class="lockplate" id="plateKey">⚿ KEY LOCK <span class="st">🔒</span></div>
+    <div class="lockplate" id="platePad">▦ KEYPAD <span class="st">🔒</span></div>
+    <div class="lockplate" id="plateDial">☸ SYMBOL DIALS <span class="st">🔒</span></div>
+  </div>
+  <div class="hot" id="clock" title="Stopped clock"><div class="hand" id="hourHand"></div><div class="hand" id="minHand"></div><div class="pin"></div></div>
+  <div class="hot" id="port" title="Porthole"><div class="rain"></div><div class="sea">≈≈≈≈</div></div>
+  <div class="hot" id="safe" title="Safe"><div id="safedial">☸</div><div class="lab">ARCHIVE SAFE</div></div>
+  <div class="hot" id="plant" title="Plant"><div id="pot"></div></div>
+  <div class="hot" id="desk" title="Desk"><div id="teapot"></div><div id="desktop"></div><div id="deskbody"><div class="drawer"></div><div class="drawer"></div></div></div>
+  <div class="hot" id="rug" title="Rug"></div>
+  <div id="water"></div>
+  <div id="msg">The tide is coming in. Open all 3 locks — every mistake lets more water in.</div>
+
+  <div class="panel" id="padPanel">
+    <h2>KEYPAD LOCK</h2><p>Three digits. The room remembers when the tide came.</p>
+    <div id="padDisplay">___</div>
+    <div class="padgrid" id="padGrid"></div>
+    <button class="closeBtn" data-close>Step back</button>
+  </div>
+  <div class="panel" id="dialPanel">
+    <h2>SYMBOL DIALS</h2><p>Click each dial. What did the keeper paint, top to bottom?</p>
+    <div class="dials" id="dials"></div>
+    <button class="closeBtn" data-close>Step back</button>
+  </div>
+  <div id="win"><div id="winCard"><h2 id="winTitle">YOU ESCAPED!</h2><p id="winText"></p><button onclick="location.reload()">Play again — new code</button></div></div>
+ </div>
+ <div id="inv"><span class="lab">INVENTORY</span><div id="slots" style="display:flex;gap:14px"></div>
+ <button id="hintBtn">Hint</button></div>
+</div>
+<script src="src/puzzles.js"></script>
+<script src="src/game.js"></script>
+<script src="src/ambience.js"></script>
+</body></html>
